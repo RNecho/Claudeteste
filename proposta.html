@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proposta Comercial – Sistema de Gestão de Locações</title>
+  <style>
+    :root {
+      --primary: #1a3c5e;
+      --accent: #e8a020;
+      --light: #f4f7fb;
+      --text: #2d3748;
+      --muted: #718096;
+      --green: #2d7d46;
+      --card-shadow: 0 4px 24px rgba(26,60,94,0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #1a3c5e 0%, #0d2236 60%, #1a3c5e 100%);
+      color: #fff;
+      padding: 70px 40px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: rgba(232,160,32,0.08);
+      top: -200px; right: -150px;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(232,160,32,0.06);
+      bottom: -180px; left: -100px;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+    .hero .date {
+      font-size: 0.82rem;
+      opacity: 0.55;
+      letter-spacing: 1px;
+    }
+
+    /* ─── TABS ──────────────────────────────────────── */
+    .tabs-wrap {
+      background: #fff;
+      border-bottom: 2px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .tabs {
+      display: flex;
+      overflow-x: auto;
+      max-width: 1100px;
+      margin: 0 auto;
+      gap: 0;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 18px 24px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all .25s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+    .tab-icon { font-size: 1rem; }
+
+    /* ─── CONTENT ───────────────────────────────────── */
+    .content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    .section { display: none; animation: fadeUp .4s ease both; }
+    .section.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTION HEADER ────────────────────────────── */
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .sec-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #2a6496);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .sec-header h2 { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+    .sec-header p  { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+
+    /* ─── CARDS ─────────────────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--card-shadow);
+      border-top: 4px solid var(--accent);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(26,60,94,0.14); }
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .card ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+    .card ul li {
+      font-size: 0.87rem;
+      color: var(--text);
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f4f8;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card ul li:last-child { border-bottom: none; }
+    .card ul li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    /* ─── NF CARDS ──────────────────────────────────── */
+    .nf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .nf-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .nf-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+    }
+    .nf-card.tipo1::before { background: linear-gradient(90deg, #1a3c5e, #2a6496); }
+    .nf-card.tipo2::before { background: linear-gradient(90deg, #2d7d46, #38a169); }
+    .nf-card.tipo3::before { background: linear-gradient(90deg, #c05621, #ed8936); }
+    .nf-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .tipo1 .nf-tag { background: #e8f0fb; color: #1a3c5e; }
+    .tipo2 .nf-tag { background: #e6f4ea; color: #2d7d46; }
+    .tipo3 .nf-tag { background: #fef3e2; color: #c05621; }
+    .nf-card h3 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .nf-card p  { font-size: 0.88rem; color: var(--muted); }
+
+    /* ─── USERS ─────────────────────────────────────── */
+    .user-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .user-dot {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 10px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      transition: all .2s;
+      border: 2px solid transparent;
+    }
+    .user-dot:hover { border-color: var(--accent); transform: scale(1.06); }
+    .user-dot .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #2a6496);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+    }
+    .user-dot span { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+    /* ─── INVESTMENT ────────────────────────────────── */
+    .invest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .invest-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      position: relative;
+      transition: transform .2s;
+    }
+    .invest-card:hover { transform: translateY(-4px); }
+    .invest-card.destaque {
+      background: linear-gradient(135deg, var(--primary), #1e4976);
+      color: #fff;
+    }
+    .invest-card .num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .invest-card.destaque .num { color: var(--accent); }
+    .invest-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+    .invest-card.destaque h4 { color: #fff; }
+    .invest-card p  { font-size: 0.83rem; color: var(--muted); }
+    .invest-card.destaque p { color: rgba(255,255,255,0.7); }
+
+    .parcelas-wrap {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 28px;
+    }
+    .parcelas-wrap h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+    .parcela-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f4f8;
+    }
+    .parcela-row:last-child { border-bottom: none; }
+    .parcela-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .parcela-info { flex: 1; }
+    .parcela-info strong { font-size: 0.9rem; color: var(--text); display: block; }
+    .parcela-info span  { font-size: 0.8rem; color: var(--muted); }
+    .parcela-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    /* ─── TIMELINE ──────────────────────────────────── */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), var(--accent));
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 28px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 20px 20px 24px;
+      box-shadow: var(--card-shadow);
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -27px; top: 22px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .tl-item .tl-week {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .tl-item h4 { font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .tl-item p  { font-size: 0.85rem; color: var(--muted); }
+
+    /* ─── INFO BOX ──────────────────────────────────── */
+    .info-box {
+      background: linear-gradient(135deg, #e8f4fd, #d0e8f7);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+    .info-box strong { font-weight: 700; }
+
+    /* ─── FOOTER ────────────────────────────────────── */
+    .footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.75);
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.82rem;
+    }
+    .footer strong { color: var(--accent); }
+
+    /* ─── SIGNATURE SECTION ─────────────────────────── */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 28px;
+    }
+    .sign-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+    .sign-line {
+      border-top: 2px dashed #cbd5e0;
+      margin: 32px 0 10px;
+    }
+    .sign-box p { font-size: 0.82rem; color: var(--muted); }
+    .sign-box strong { font-size: 0.88rem; color: var(--primary); }
+
+    /* ─── RESPONSIVE ────────────────────────────────── */
+    @media (max-width: 600px) {
+      .hero { padding: 48px 20px 40px; }
+      .sign-grid { grid-template-columns: 1fr; }
+      .tab-btn { padding: 14px 14px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">Proposta Comercial</div>
+  <h1>Sistema de Gestão de<br/><span>Locação de Bens Móveis</span></h1>
+  <p>Solução completa para controle de estoque, clientes, obras e emissão de notas fiscais com segurança e agilidade.</p>
+  <div class="date">Emitida em: 02 de abril de 2026 &nbsp;·&nbsp; Validade: 30 dias</div>
+</header>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" onclick="showTab('visao')"   ><span class="tab-icon">📊</span> Visão Geral</button>
+    <button class="tab-btn"        onclick="showTab('estoque')" ><span class="tab-icon">📦</span> Estoque</button>
+    <button class="tab-btn"        onclick="showTab('clientes')" ><span class="tab-icon">🏗️</span> Clientes e Obras</button>
+    <button class="tab-btn"        onclick="showTab('nf')"      ><span class="tab-icon">🧾</span> Emissão de NF</button>
+    <button class="tab-btn"        onclick="showTab('usuarios')" ><span class="tab-icon">👥</span> Usuários</button>
+    <button class="tab-btn"        onclick="showTab('investimento')" ><span class="tab-icon">💰</span> Investimento</button>
+    <button class="tab-btn"        onclick="showTab('prazo')"   ><span class="tab-icon">📅</span> Prazo</button>
+    <button class="tab-btn"        onclick="showTab('assinatura')" ><span class="tab-icon">✍️</span> Aceite</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ══ VISÃO GERAL ══ -->
+  <div class="section active" id="sec-visao">
+    <div class="sec-header">
+      <div class="sec-icon">📊</div>
+      <div>
+        <h2>Visão Geral das Operações</h2>
+        <p>Dashboard centralizado para acompanhar toda a operação em tempo real</p>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>📈 Painel Principal</h3>
+        <ul>
+          <li>Resumo diário de locações ativas</li>
+          <li>Equipamentos em campo vs. estoque</li>
+          <li>Obras abertas por cliente</li>
+          <li>Alertas de vencimento de contrato</li>
+          <li>Gráficos de desempenho mensal</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🔔 Alertas e Notificações</h3>
+        <ul>
+          <li>Itens com estoque crítico</li>
+          <li>Notas fiscais pendentes de emissão</li>
+          <li>Devoluções atrasadas</li>
+          <li>Novos pedidos de locação</li>
+          <li>Vencimento de licença</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📋 Relatórios</h3>
+        <ul>
+          <li>Locações por período</li>
+          <li>Faturamento consolidado</li>
+          <li>Histórico por cliente/obra</li>
+          <li>Movimentação de estoque</li>
+          <li>Exportação em PDF / Excel</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-box">
+      <strong>💡 Acesso multi-dispositivo:</strong> O sistema roda no navegador — sem instalação local — e pode ser acessado via computador, tablet ou smartphone por todos os usuários cadastrados.
+    </div>
+  </div>
+
+  <!-- ══ ESTOQUE ══ -->
+  <div class="section" id="sec-estoque">
+    <div class="sec-header">
+      <div class="sec-icon">📦</div>
+      <div>
+        <h2>Controle de Estoque</h2>
+        <p>Rastreabilidade completa de cada bem locável desde a entrada até a devolução</p>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>🏷️ Cadastro de Itens</h3>
+        <ul>
+          <li>Código, descrição e categoria</li>
+          <li>Número de série / patrimônio</li>
+          <li>Foto do equipamento</li>
+          <li>Valor de locação por período</li>
+          <li>Estado de conservação</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🔄 Movimentações</h3>
+        <ul>
+          <li>Entrada de novos equipamentos</li>
+          <li>Saída por remessa para obra</li>
+          <li>Retorno / devolução com checklist</li>
+          <li>Baixa por perda ou avaria</li>
+          <li>Transferência entre obras</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📍 Localização em Tempo Real</h3>
+        <ul>
+          <li>Status: Disponível / Locado / Manutenção</li>
+          <li>Obra e cliente de destino</li>
+          <li>Data de saída e previsão de retorno</li>
+          <li>Histórico completo por item</li>
+          <li>Busca rápida por código ou nome</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CLIENTES E OBRAS ══ -->
+  <div class="section" id="sec-clientes">
+    <div class="sec-header">
+      <div class="sec-icon">🏗️</div>
+      <div>
+        <h2>Clientes e Obras</h2>
+        <p>Gestão completa do relacionamento comercial e dos contratos de locação</p>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>👤 Cadastro de Clientes</h3>
+        <ul>
+          <li>Dados PF / PJ (CPF, CNPJ)</li>
+          <li>Endereço e contatos</li>
+          <li>Limite de crédito</li>
+          <li>Histórico de locações</li>
+          <li>Documentos anexados</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🏚️ Gestão de Obras</h3>
+        <ul>
+          <li>Vinculação cliente ↔ obra</li>
+          <li>Endereço e responsável na obra</li>
+          <li>Período previsto da locação</li>
+          <li>Lista de equipamentos na obra</li>
+          <li>Status: Ativa / Encerrada / Pendente</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📑 Contratos</h3>
+        <ul>
+          <li>Geração automática de contrato</li>
+          <li>Assinatura digital (opcional)</li>
+          <li>Controle de vigência</li>
+          <li>Aditivos e renovações</li>
+          <li>Histórico de alterações</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ EMISSÃO DE NF ══ -->
+  <div class="section" id="sec-nf">
+    <div class="sec-header">
+      <div class="sec-icon">🧾</div>
+      <div>
+        <h2>Emissão de Notas Fiscais</h2>
+        <p>Três tipos de NF-e integrados ao fluxo de locação</p>
+      </div>
+    </div>
+    <div class="nf-grid">
+      <div class="nf-card tipo1">
+        <span class="nf-tag">NF Tipo 1</span>
+        <h3>Remessa para Locação</h3>
+        <p>Nota fiscal de saída emitida no momento em que os bens são remetidos ao cliente/obra. Acompanha o transporte do equipamento e garante conformidade fiscal na movimentação.</p>
+      </div>
+      <div class="nf-card tipo2">
+        <span class="nf-tag">NF Tipo 2</span>
+        <h3>Retorno de Bem Remetido por Conta</h3>
+        <p>Nota fiscal de entrada (retorno simbólico) emitida quando o bem locado retorna à empresa. Regulariza o estoque fiscal e encerra o ciclo tributário da remessa original.</p>
+      </div>
+      <div class="nf-card tipo3">
+        <span class="nf-tag">NF Tipo 3</span>
+        <h3>Cobrança de Locação de Bens Móveis</h3>
+        <p>Nota fiscal de serviço de locação emitida para cobrança do período de uso dos equipamentos. Gera o faturamento efetivo ao cliente, independente das NFs de remessa.</p>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:24px">
+      <strong>🔗 Integração fiscal:</strong> O sistema gerará os XMLs conforme layout SEFAZ e permitirá transmissão direta ou exportação para o emissor fiscal da empresa. CFOPs, CSTs e alíquotas configuráveis por tipo de NF.
+    </div>
+  </div>
+
+  <!-- ══ USUÁRIOS ══ -->
+  <div class="section" id="sec-usuarios">
+    <div class="sec-header">
+      <div class="sec-icon">👥</div>
+      <div>
+        <h2>Gestão de Usuários</h2>
+        <p>Até 10 usuários com perfis e permissões individuais</p>
+      </div>
+    </div>
+    <div class="user-grid" id="userGrid"></div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>🔐 Perfis de Acesso</h3>
+        <ul>
+          <li>Administrador (acesso total)</li>
+          <li>Operacional (estoque e obras)</li>
+          <li>Financeiro (NF e relatórios)</li>
+          <li>Visualizador (somente leitura)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🛡️ Segurança</h3>
+        <ul>
+          <li>Login com e-mail e senha</li>
+          <li>Log de ações por usuário</li>
+          <li>Sessão com timeout automático</li>
+          <li>Recuperação de senha por e-mail</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ INVESTIMENTO ══ -->
+  <div class="section" id="sec-investimento">
+    <div class="sec-header">
+      <div class="sec-icon">💰</div>
+      <div>
+        <h2>Investimento</h2>
+        <p>Condições claras e transparentes para o desenvolvimento e licenciamento do sistema</p>
+      </div>
+    </div>
+    <div class="invest-grid">
+      <div class="invest-card destaque">
+        <span class="num">R$ 15.000</span>
+        <h4>Desenvolvimento do Sistema</h4>
+        <p>Valor total do projeto, pago em 3 parcelas conforme cronograma abaixo.</p>
+      </div>
+      <div class="invest-card">
+        <span class="num">R$ 1.000</span>
+        <h4>Licença Anual de Uso</h4>
+        <p>Cobrada no início da produção (go-live). Renovável anualmente com 12 meses de direito de uso.</p>
+      </div>
+    </div>
+
+    <div class="parcelas-wrap">
+      <h3>📆 Cronograma de Pagamento — Desenvolvimento</h3>
+      <div class="parcela-row">
+        <div class="parcela-num">1</div>
+        <div class="parcela-info">
+          <strong>1ª Parcela — Início do Projeto</strong>
+          <span>Paga no ato do fechamento / assinatura do contrato</span>
+        </div>
+        <div class="parcela-val">R$ 5.000</div>
+      </div>
+      <div class="parcela-row">
+        <div class="parcela-num">2</div>
+        <div class="parcela-info">
+          <strong>2ª Parcela — Entrega do Protótipo</strong>
+          <span>Paga na aprovação do sistema em ambiente de homologação</span>
+        </div>
+        <div class="parcela-val">R$ 5.000</div>
+      </div>
+      <div class="parcela-row">
+        <div class="parcela-num">3</div>
+        <div class="parcela-info">
+          <strong>3ª Parcela — Entrega Final</strong>
+          <span>Paga na entrada em produção e treinamento dos usuários</span>
+        </div>
+        <div class="parcela-val">R$ 5.000</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>📌 Licença:</strong> O valor de R$ 1.000/ano pela licença de uso é cobrado <strong>separadamente</strong>, na data de entrada em produção do sistema, e renovado a cada 12 meses. Inclui atualizações de segurança e suporte básico.
+    </div>
+  </div>
+
+  <!-- ══ PRAZO ══ -->
+  <div class="section" id="sec-prazo">
+    <div class="sec-header">
+      <div class="sec-icon">📅</div>
+      <div>
+        <h2>Prazo de Entrega</h2>
+        <p>Desenvolvimento em até 2 meses a partir da assinatura do contrato</p>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-week">Semana 1 – 2</div>
+        <h4>Levantamento e Planejamento</h4>
+        <p>Reuniões de alinhamento, definição de regras de negócio, mapeamento de fluxos fiscais e aprovação do layout do sistema.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Semana 3 – 4</div>
+        <h4>Desenvolvimento — Módulo Base</h4>
+        <p>Criação da estrutura do sistema: autenticação, painel de controle, cadastros de clientes, obras e estoque.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Semana 5 – 6</div>
+        <h4>Desenvolvimento — Módulos Fiscais</h4>
+        <p>Implementação dos três tipos de NF, geração de XML e integração com emissor fiscal. Movimentações de estoque vinculadas às NFs.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Semana 7</div>
+        <h4>Homologação e Ajustes</h4>
+        <p>Entrega do ambiente de teste ao cliente. Validação dos fluxos, ajustes finos e aprovação formal.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week">Semana 8</div>
+        <h4>Deploy, Treinamento e Go-Live 🚀</h4>
+        <p>Publicação do sistema em produção, treinamento dos usuários e cobrança da licença anual. Suporte pós-implantação por 30 dias.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ACEITE ══ -->
+  <div class="section" id="sec-assinatura">
+    <div class="sec-header">
+      <div class="sec-icon">✍️</div>
+      <div>
+        <h2>Aceite da Proposta</h2>
+        <p>Ao assinar, ambas as partes concordam com os termos, valores e prazos desta proposta</p>
+      </div>
+    </div>
+    <div class="info-box">
+      <strong>📋 Resumo do acordo:</strong> Desenvolvimento por R$ 15.000 em 3 parcelas iguais de R$ 5.000 · Licença anual de R$ 1.000 cobrada no go-live · Prazo de entrega de até 2 meses · Suporte pós-implantação de 30 dias incluído · Até 10 usuários simultâneos.
+    </div>
+    <div class="sign-grid">
+      <div class="sign-box">
+        <strong>CONTRATANTE</strong>
+        <div class="sign-line"></div>
+        <p>Nome / Razão Social</p>
+        <br/>
+        <p style="margin-top:8px;color:#a0aec0;font-size:0.78rem">CPF / CNPJ · Data</p>
+      </div>
+      <div class="sign-box">
+        <strong>CONTRATADA — Desenvolvedora</strong>
+        <div class="sign-line"></div>
+        <p>Nome / Razão Social</p>
+        <br/>
+        <p style="margin-top:8px;color:#a0aec0;font-size:0.78rem">CPF / CNPJ · Data</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<footer class="footer">
+  Proposta gerada em <strong>02/04/2026</strong> &nbsp;·&nbsp; Válida por <strong>30 dias</strong> &nbsp;·&nbsp; Dúvidas? Entre em contato antes do vencimento.
+</footer>
+
+<script>
+  // ── Tab navigation ──────────────────────────────────
+  function showTab(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + name).classList.add('active');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── User avatars ─────────────────────────────────────
+  const names = ['Admin','Fiscal','Estoque','Comercial','Obras',
+                  'Financ.','Suporte','Logíst.','Gerente','RH'];
+  const grid = document.getElementById('userGrid');
+  names.forEach((n, i) => {
+    const d = document.createElement('div');
+    d.className = 'user-dot';
+    d.innerHTML = `
+      <div class="avatar">${String.fromCharCode(65 + i)}</div>
+      <span>Usuário ${i + 1}<br/>${n}</span>`;
+    grid.appendChild(d);
+  });
+</script>
+</body>
+</html>
